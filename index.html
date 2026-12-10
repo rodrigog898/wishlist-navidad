@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎄 Mi Wishlist Navideña 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rojo: #c0392b;
+    --rojo-osc: #8e1f16;
+    --verde: #1e6b3a;
+    --verde-osc: #0f3d21;
+    --oro: #e8b64c;
+    --crema: #fdf6e9;
+    --tinta: #2b1d14;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Nunito', system-ui, sans-serif;
+    color: var(--tinta);
+    background: radial-gradient(ellipse at top, #174d2c 0%, var(--verde-osc) 60%, #081f11 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  /* Nieve */
+  .nieve { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+  .copo {
+    position: absolute; top: -20px; color: #fff; opacity: .85;
+    animation: caer linear infinite;
+  }
+  @keyframes caer {
+    to { transform: translateY(110vh) translateX(40px) rotate(360deg); }
+  }
+  @media (prefers-reduced-motion: reduce) { .copo { animation: none; display: none; } }
+
+  /* Guirnalda */
+  .guirnalda {
+    display: flex; justify-content: space-around; padding: 0 10px;
+    position: relative; z-index: 1;
+  }
+  .guirnalda::before {
+    content: ""; position: absolute; top: 6px; left: 0; right: 0;
+    border-top: 2px solid #2c5e3a;
+  }
+  .luz {
+    width: 12px; height: 18px; border-radius: 50%; margin-top: 6px;
+    animation: brillo 1.6s ease-in-out infinite alternate;
+  }
+  .luz:nth-child(4n+1) { background: #ff4d4d; color: #ff4d4d; }
+  .luz:nth-child(4n+2) { background: #ffd34d; color: #ffd34d; animation-delay: .4s; }
+  .luz:nth-child(4n+3) { background: #4dd2ff; color: #4dd2ff; animation-delay: .8s; }
+  .luz:nth-child(4n)   { background: #6dff7a; color: #6dff7a; animation-delay: 1.2s; }
+  @keyframes brillo {
+    from { box-shadow: 0 0 2px currentColor; opacity: .55; }
+    to   { box-shadow: 0 0 14px 3px currentColor; opacity: 1; }
+  }
+
+  header {
+    text-align: center; color: var(--crema); padding: 40px 20px 10px;
+    position: relative; z-index: 1;
+  }
+  header h1 {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: clamp(2.6rem, 8vw, 4.6rem);
+    margin: 0; color: var(--oro);
+    text-shadow: 0 3px 0 var(--rojo-osc), 0 0 30px rgba(232,182,76,.35);
+  }
+  header p { font-size: 1.1rem; max-width: 560px; margin: 12px auto 0; opacity: .9; }
+
+  main {
+    max-width: 880px; margin: 0 auto; padding: 30px 20px 60px;
+    display: grid; gap: 26px; position: relative; z-index: 1;
+  }
+
+  .regalo {
+    background: var(--crema);
+    border-radius: 18px;
+    display: grid; grid-template-columns: 150px 1fr;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    position: relative;
+    transition: transform .2s;
+  }
+  .regalo:hover { transform: translateY(-3px) rotate(-.3deg); }
+  /* Cinta de regalo */
+  .regalo::after {
+    content: ""; position: absolute; top: 0; bottom: 0; right: 38px; width: 14px;
+    background: var(--rojo); opacity: .9;
+  }
+  .regalo .moño {
+    position: absolute; top: -4px; right: 22px; font-size: 2.2rem; z-index: 2;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,.3));
+  }
+  .visual {
+    background: linear-gradient(160deg, var(--rojo), var(--rojo-osc));
+    display: grid; place-items: center; font-size: 4rem;
+    border-right: 4px dashed var(--oro);
+  }
+  .visual img { width: 100%; height: 100%; object-fit: cover; background: #fff; }
+  .info { padding: 22px 70px 22px 24px; }
+  .num {
+    display: inline-block; font-weight: 800; font-size: .8rem; letter-spacing: .08em;
+    color: var(--verde); text-transform: uppercase;
+  }
+  .info h2 { margin: 4px 0 10px; font-size: 1.4rem; color: var(--rojo-osc); }
+  .porque {
+    background: #fff; border-left: 4px solid var(--verde);
+    padding: 10px 14px; border-radius: 0 10px 10px 0; margin: 0 0 14px;
+  }
+  .porque strong { color: var(--verde); }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .chip {
+    font-size: .85rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: #f1e4c8; color: var(--tinta);
+  }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 800; font-size: .9rem;
+    background: var(--verde); color: #fff; padding: 8px 16px; border-radius: 999px;
+    transition: background .2s;
+  }
+  .btn:hover, .btn:focus-visible { background: var(--rojo); }
+
+  footer {
+    text-align: center; color: var(--crema); opacity: .8; padding: 10px 20px 40px;
+    position: relative; z-index: 1;
+  }
+  footer .arbol { font-size: 2.4rem; display: block; margin-bottom: 6px; }
+
+  @media (max-width: 600px) {
+    .regalo { grid-template-columns: 1fr; }
+    .visual { height: 160px; border-right: none; border-bottom: 4px dashed var(--oro); }
+    .regalo::after { right: 26px; }
+    .regalo .moño { right: 10px; }
+    .info { padding: 20px 56px 20px 20px; }
+  }
+</style>
+</head>
+<body>
+  <div class="nieve" id="nieve" aria-hidden="true"></div>
+
+  <div class="guirnalda" aria-hidden="true" id="guirnalda"></div>
+
+  <header>
+    <h1>Mi Wishlist Navideña</h1>
+    <p>🎅 Querido Viejito Pascuero: este año me porté (casi siempre) bien. Aquí va lo que me gustaría encontrar bajo el árbol y por qué. 🎁</p>
+  </header>
+
+  <main>
+    <article class="regalo">
+      <span class="moño" aria-hidden="true">🎀</span>
+      <div class="visual" aria-hidden="true">👕</div>
+      <div class="info">
+        <span class="num">Regalo #1</span>
+        <h2>Polera Acuity color marfil · Below</h2>
+        <p class="porque"><strong>¿Por qué?</strong> Es una polera básica que combina con todo. El marfil es más suave que el blanco puro y se ve bien con jeans o con shorts en pleno verano navideño.</p>
+        <div class="meta">
+          <span class="chip">🏷️ Below Apparel</span>
+          <a class="btn" href="https://www.belowapparel.com/products/tshirt-acuity-marfil" target="_blank" rel="noopener">Ver producto →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="regalo">
+      <span class="moño" aria-hidden="true">🎀</span>
+      <div class="visual" aria-hidden="true">📱</div>
+      <div class="info">
+        <span class="num">Regalo #2</span>
+        <h2>Carcasa de goma para iPhone 17 Pro</h2>
+        <p class="porque"><strong>¿Por qué?</strong> Para que el teléfono sobreviva a las caídas. La goma agarra bien en la mano y amortigua los golpes. Cualquier modelo que te guste me sirve.</p>
+        <div class="meta">
+          <span class="chip">🔎 Elige el que más te guste</span>
+          <a class="btn" href="https://www.google.com/search?q=carcasa+iphone+17+pro+goma&udm=2" target="_blank" rel="noopener">Ver ideas →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="regalo">
+      <span class="moño" aria-hidden="true">🎀</span>
+      <div class="visual"><img src="https://contents.mediadecathlon.com/p3014828/k$f14370bfda98f07d9b63e39357f5db47/picture.jpg?format=auto&f=600x0" alt="Cinturón portadorsal Kiprun negro" loading="lazy"></div>
+      <div class="info">
+        <span class="num">Regalo #3</span>
+        <h2>Cinturón portadorsal running negro · Kiprun</h2>
+        <p class="porque"><strong>¿Por qué?</strong> Así no tengo que perforar más poleras con alfileres en las carreras. Pesa solo 44 g, tiene clips para el dorsal y elásticos para llevar los geles.</p>
+        <div class="meta">
+          <span class="chip">💰 $7.000 CLP</span>
+          <span class="chip">🏷️ Decathlon</span>
+          <a class="btn" href="https://www.decathlon.cl/p/cinturon-portadorsal-running-negro/165554/c1m8488150" target="_blank" rel="noopener">Ver producto →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="regalo">
+      <span class="moño" aria-hidden="true">🎀</span>
+      <div class="visual" aria-hidden="true">🧦</div>
+      <div class="info">
+        <span class="num">Regalo #4</span>
+        <h2>Calcetas de running, de ciclismo o de ambos</h2>
+        <p class="porque"><strong>¿Por qué?</strong> Las buenas calcetas técnicas evitan ampollas y roces en los kilómetros largos, arriba o abajo de la bici. Y las calcetas son el regalo navideño por excelencia. 🎄</p>
+        <div class="meta">
+          <span class="chip">🏃 Running</span>
+          <span class="chip">🚴 Ciclismo</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="regalo">
+      <span class="moño" aria-hidden="true">🎀</span>
+      <div class="visual" aria-hidden="true">🍫</div>
+      <div class="info">
+        <span class="num">Regalo #5</span>
+        <h2>Chocolate</h2>
+        <p class="porque"><strong>¿Por qué?</strong> No necesita explicación. Es Navidad y el chocolate siempre suma. Sirve para recuperarse después de correr… o simplemente para disfrutarlo.</p>
+        <div class="meta">
+          <span class="chip">🍫 Cualquiera es bienvenido</span>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <span class="arbol" aria-hidden="true">🎄</span>
+    ¡Feliz Navidad y próspero 2027! ✨
+  </footer>
+
+<script>
+  // Copos de nieve
+  const nieve = document.getElementById('nieve');
+  const simbolos = ['❄', '❅', '❆', '•'];
+  for (let i = 0; i < 45; i++) {
+    const c = document.createElement('span');
+    c.className = 'copo';
+    c.textContent = simbolos[i % simbolos.length];
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.fontSize = (8 + Math.random() * 16) + 'px';
+    c.style.animationDuration = (8 + Math.random() * 12) + 's';
+    c.style.animationDelay = (-Math.random() * 20) + 's';
+    nieve.appendChild(c);
+  }
+  // Luces de guirnalda
+  const g = document.getElementById('guirnalda');
+  const n = Math.max(12, Math.floor(window.innerWidth / 50));
+  for (let i = 0; i < n; i++) {
+    const l = document.createElement('span');
+    l.className = 'luz';
+    g.appendChild(l);
+  }
+</script>
+</body>
+</html>
