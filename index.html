@@ -136,9 +136,204 @@
     .regalo .moño { right: 10px; }
     .info { padding: 20px 56px 20px 20px; }
   }
+
+  /* ===== INTRO ===== */
+  body.bloqueado { overflow: hidden; }
+  #intro {
+    position: fixed; inset: 0; z-index: 100; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 30%, #1b2f5c 0%, #0c1633 55%, #050a1c 100%);
+    display: grid; place-items: center;
+    transition: opacity .9s ease, visibility .9s;
+  }
+  #intro.fuera { opacity: 0; visibility: hidden; }
+  .estrella {
+    position: absolute; width: 2px; height: 2px; background: #fff; border-radius: 50%;
+    animation: titilar 2s ease-in-out infinite alternate;
+  }
+  @keyframes titilar { from { opacity: .2; } to { opacity: 1; } }
+  .luna {
+    position: absolute; top: 9%; left: 50%; transform: translateX(-50%);
+    width: min(46vw, 320px); aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, #fffbe8 0%, #f6e9b8 60%, #e9d58f 100%);
+    box-shadow: 0 0 80px 30px rgba(255,240,180,.25), 0 0 200px 80px rgba(255,240,180,.1);
+  }
+  .colinas {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 22vh;
+    background:
+      radial-gradient(ellipse 60% 100% at 20% 100%, #e9f1fb 60%, transparent 61%),
+      radial-gradient(ellipse 70% 90% at 85% 100%, #dfe9f6 60%, transparent 61%);
+  }
+  .trineo {
+    position: absolute; top: 18%; left: 0; width: min(78vw, 720px);
+    transform: translateX(-105%);
+    animation: volar 5s cubic-bezier(.45,.05,.55,.95) .4s forwards;
+    filter: drop-shadow(0 0 6px rgba(255,255,255,.15));
+  }
+  @keyframes volar {
+    0%   { transform: translateX(-105%) translateY(14vh) rotate(-4deg); }
+    50%  { transform: translateX(calc(50vw - 50%)) translateY(4vh) rotate(-6deg); }
+    100% { transform: translateX(105vw) translateY(-10vh) rotate(-9deg); }
+  }
+  .reno { animation: galope .35s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+  .reno:nth-of-type(2) { animation-delay: .1s; }
+  .reno:nth-of-type(3) { animation-delay: .2s; }
+  .reno:nth-of-type(4) { animation-delay: .05s; }
+  @keyframes galope { from { transform: translateY(-3px); } to { transform: translateY(3px); } }
+  .nariz { animation: nariz .5s ease-in-out infinite alternate; }
+  @keyframes nariz { from { opacity: .7; } to { opacity: 1; filter: drop-shadow(0 0 6px #ff3030); } }
+  .chispa {
+    position: absolute; width: 6px; height: 6px; border-radius: 50%; pointer-events: none;
+    background: #fff6c8; box-shadow: 0 0 8px 2px #ffd34d;
+    animation: chispa 1.4s ease-out forwards;
+  }
+  @keyframes chispa { to { opacity: 0; transform: translateY(40px) scale(.2); } }
+  .hohoho {
+    position: absolute; bottom: 26vh; width: 100%; text-align: center;
+    font-family: 'Mountains of Christmas', cursive; font-size: clamp(2rem, 7vw, 3.6rem);
+    color: var(--oro); text-shadow: 0 3px 0 var(--rojo-osc);
+    opacity: 0; animation: hohoho 3s ease 1.6s forwards;
+  }
+  @keyframes hohoho { 0% { opacity: 0; transform: scale(.8); } 30%,70% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+
+  .escena-regalo {
+    position: relative; z-index: 2; display: grid; justify-items: center; gap: 4vh;
+    opacity: 0; transform: scale(.4); pointer-events: none;
+    transition: opacity .7s ease, transform .9s cubic-bezier(.2,1.4,.4,1);
+  }
+  .escena-regalo.visible { opacity: 1; transform: scale(1); pointer-events: auto; }
+  .gift {
+    all: unset; cursor: pointer; position: relative; display: block;
+    width: min(78vw, 56vh); aspect-ratio: 1 / .95;
+  }
+  .gift:focus-visible { outline: 4px dashed var(--oro); outline-offset: 12px; border-radius: 12px; }
+  .escena-regalo.visible .gift { animation: tiritar 2.4s ease-in-out 1s infinite; }
+  @keyframes tiritar {
+    0%, 80%, 100% { transform: rotate(0); }
+    84% { transform: rotate(-4deg); } 88% { transform: rotate(4deg); }
+    92% { transform: rotate(-3deg); } 96% { transform: rotate(2deg); }
+  }
+  .caja {
+    position: absolute; left: 6%; right: 6%; bottom: 0; height: 70%;
+    background:
+      linear-gradient(90deg, transparent 43%, #f3c75a 43%, #ffe08a 50%, #f3c75a 57%, transparent 57%),
+      linear-gradient(160deg, #e0463a, #a5271d);
+    border-radius: 6px 6px 14px 14px;
+    box-shadow: inset 0 -18px 30px rgba(0,0,0,.25), 0 30px 60px rgba(0,0,0,.5);
+  }
+  .tapa {
+    position: absolute; left: 0; right: 0; top: 18%; height: 18%; z-index: 2;
+    background:
+      linear-gradient(90deg, transparent 42%, #f3c75a 42%, #ffe08a 50%, #f3c75a 58%, transparent 58%),
+      linear-gradient(170deg, #ef5a4c, #b8301f);
+    border-radius: 10px;
+    box-shadow: 0 10px 18px rgba(0,0,0,.35);
+    transition: transform 1s cubic-bezier(.3,-.3,.6,1), opacity 1s;
+  }
+  .lazo {
+    position: absolute; bottom: 88%; width: 34%; height: 120%;
+    border: clamp(8px, 2.4vh, 16px) solid #f3c75a; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    background: rgba(255,224,138,.25);
+  }
+  .lazo.izq { right: 50%; transform: rotate(-22deg); transform-origin: right bottom; }
+  .lazo.der { left: 50%;  transform: rotate(22deg);  transform-origin: left bottom; }
+  .nudo {
+    position: absolute; left: 50%; bottom: 70%; width: 13%; aspect-ratio: 1; transform: translateX(-50%);
+    background: radial-gradient(circle at 40% 35%, #ffe9a8, #e0a93a); border-radius: 30%;
+  }
+  .resplandor {
+    position: absolute; left: 50%; top: 45%; width: 10%; aspect-ratio: 1; border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0); opacity: 0;
+    background: radial-gradient(circle, #fff 0%, #fff3c4 30%, rgba(255,220,120,0) 70%);
+    transition: transform 1.2s ease-out, opacity 1.2s ease-out;
+  }
+  .gift.abierto { animation: none !important; }
+  .gift.abierto .tapa { transform: translateY(-70vh) rotate(-40deg); opacity: 0; }
+  .gift.abierto .resplandor { transform: translate(-50%, -50%) scale(40); opacity: 1; }
+  .instruccion {
+    color: var(--crema); font-size: clamp(1.1rem, 3.5vw, 1.5rem); font-weight: 800; letter-spacing: .02em;
+    animation: latido 1.4s ease-in-out infinite alternate;
+  }
+  @keyframes latido { from { opacity: .55; } to { opacity: 1; } }
+  .saltar {
+    position: absolute; top: 16px; right: 16px; z-index: 3;
+    background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.3);
+    padding: 8px 14px; border-radius: 999px; font: 700 .9rem 'Nunito', sans-serif; cursor: pointer;
+  }
+  .saltar:hover, .saltar:focus-visible { background: rgba(255,255,255,.25); }
+  .confeti {
+    position: fixed; top: 50%; left: 50%; width: 10px; height: 14px; z-index: 101; pointer-events: none;
+    animation: confeti 2.2s cubic-bezier(.1,.7,.3,1) forwards;
+  }
+  @keyframes confeti {
+    to { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
+  }
+  body.revelado .regalo { animation: aparecer .8s cubic-bezier(.2,1.2,.4,1) backwards; }
+  body.revelado header { animation: aparecer .8s ease backwards; }
+  @keyframes aparecer { from { opacity: 0; transform: translateY(40px) scale(.96); } }
+  @media (prefers-reduced-motion: reduce) {
+    .trineo, .hohoho { display: none; }
+    .escena-regalo { transition: opacity .3s; }
+    .gift, .instruccion { animation: none !important; }
+  }
 </style>
 </head>
-<body>
+<body class="bloqueado">
+  <div id="intro" role="dialog" aria-label="Introducción navideña">
+    <button class="saltar" id="saltar">Saltar ›</button>
+    <div class="luna" aria-hidden="true"></div>
+    <div class="colinas" aria-hidden="true"></div>
+
+    <svg class="trineo" id="trineo" viewBox="0 0 720 200" aria-hidden="true">
+      <defs>
+        <g id="reno">
+          <ellipse cx="45" cy="38" rx="26" ry="11"/>
+          <path d="M62 32 L76 12 L84 16 L71 42 Z"/>
+          <ellipse cx="84" cy="15" rx="10" ry="5.5" transform="rotate(12 84 15)"/>
+          <path d="M77 11 L70 -2 M73 4 L66 2 M72 0 L74 -6 M82 10 L84 -4 M83 3 L90 -1 M84 -1 L82 -7" stroke="#0a1328" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          <path d="M77 12 L72 7 L78 9 Z"/>
+          <path d="M62 44 L80 52 M58 46 L72 60 M28 44 L8 48 M31 46 L14 59" stroke="#0a1328" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <path d="M20 34 L12 30 L18 38 Z"/>
+        </g>
+      </defs>
+      <!-- Riendas -->
+      <path d="M150 92 C220 70, 300 62, 395 72 C470 64, 560 58, 668 56" stroke="#f3c75a" stroke-width="2" fill="none" opacity=".8"/>
+      <!-- Renos -->
+      <g fill="#0a1328">
+        <use href="#reno" class="reno" x="200" y="60"/>
+        <use href="#reno" class="reno" x="320" y="54"/>
+        <use href="#reno" class="reno" x="440" y="48"/>
+        <use href="#reno" class="reno" x="580" y="40"/>
+      </g>
+      <circle class="nariz" cx="675" cy="56" r="4.5" fill="#ff3b3b"/>
+      <!-- Trineo y Viejito Pascuero -->
+      <g fill="#0a1328">
+        <circle cx="58" cy="86" r="26"/>
+        <circle cx="104" cy="84" r="22"/>
+        <circle cx="106" cy="54" r="13"/>
+        <path d="M95 46 L120 44 L132 26 Z"/>
+        <circle cx="134" cy="25" r="5"/>
+        <path d="M116 58 Q126 70 116 80 Z"/>
+        <path d="M118 84 L150 92" stroke="#0a1328" stroke-width="7" stroke-linecap="round"/>
+        <path d="M22 96 L150 96 Q168 96 166 116 L158 132 L40 132 Q14 132 18 110 Z"/>
+        <path d="M14 112 Q2 112 6 100" stroke="#0a1328" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path d="M40 132 L36 150 M140 132 L144 150" stroke="#0a1328" stroke-width="5"/>
+        <path d="M6 152 Q0 160 14 160 L176 160 Q194 160 190 144" stroke="#0a1328" stroke-width="6" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+
+    <div class="hohoho" aria-hidden="true">¡Jo, jo, jo!</div>
+
+    <div class="escena-regalo" id="escenaRegalo">
+      <button class="gift" id="gift" aria-label="Abrir el regalo y ver la wishlist">
+        <span class="resplandor"></span>
+        <span class="caja"></span>
+        <span class="tapa">
+          <span class="lazo izq"></span><span class="lazo der"></span><span class="nudo"></span>
+        </span>
+      </button>
+      <div class="instruccion">Toca el regalo para abrirlo</div>
+    </div>
+  </div>
   <div class="nieve" id="nieve" aria-hidden="true"></div>
 
   <div class="guirnalda" aria-hidden="true" id="guirnalda"></div>
@@ -151,9 +346,40 @@
   <main>
     <article class="regalo">
       <span class="moño" aria-hidden="true">🎀</span>
-      <div class="visual"><img src="img/polera.svg" alt="Polera Acuity color marfil, talla L" loading="lazy"></div>
+      <div class="visual"><img src="img/carcasa.jpg" alt="Carcasa Beats con MagSafe para iPhone 17 Pro (referencia)" loading="lazy"></div>
       <div class="info">
         <span class="num">Regalo #1</span>
+        <h2>Carcasa de goma para iPhone 17 Pro</h2>
+        <p class="porque"><strong>¿Por qué?</strong> Para que el teléfono sobreviva a las caídas. Mi referencia es la carcasa de alta protección de Beats, con MagSafe y control de la cámara. Si es la Beats, puede ser azul roca como la de la foto. Si es otra parecida (de goma, con buena protección y con MagSafe), que sea <strong>negra</strong>.</p>
+        <div class="meta">
+          <span class="chip">⚫ Negra</span>
+          <span class="chip">🔵 Azul roca solo si es la Beats</span>
+          <a class="btn" href="https://www.apple.com/cl/shop/product/mgjn4ll/a/carcasa-de-alta-protecci%C3%B3n-con-magsafe-de-beats-para-el-iphone-17-pro-con-control-de-la-c%C3%A1mara-azul-roca" target="_blank" rel="noopener">Ver la de referencia →</a>
+          <a class="btn" href="https://www.google.com/search?q=carcasa+iphone+17+pro+goma+magsafe&udm=2" target="_blank" rel="noopener">Ver parecidas →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="regalo">
+      <span class="moño" aria-hidden="true">🎀</span>
+      <div class="visual"><img src="img/melena.jpg" alt="Focus Melena de León de Micovitae" loading="lazy"></div>
+      <div class="info">
+        <span class="num">Regalo #2</span>
+        <h2>Focus Melena de León · Micovitae</h2>
+        <p class="porque"><strong>¿Por qué?</strong> La melena de león es un hongo que muchos usan como suplemento para la concentración. Quiero probarla para arrancar el 2027 con foco en el trabajo y en los entrenamientos.</p>
+        <div class="meta">
+          <span class="chip">💰 $18.000 CLP</span>
+          <span class="chip">🏷️ Micovitae</span>
+          <a class="btn" href="https://micovitae.cl/products/focus-melena-de-leon-micovitae" target="_blank" rel="noopener">Ver producto →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="regalo">
+      <span class="moño" aria-hidden="true">🎀</span>
+      <div class="visual"><img src="img/polera.svg" alt="Polera Acuity color marfil, talla L" loading="lazy"></div>
+      <div class="info">
+        <span class="num">Regalo #3</span>
         <h2>Polera Acuity color marfil · Below</h2>
         <p class="porque"><strong>¿Por qué?</strong> Es una polera básica que combina con todo. El marfil es más suave que el blanco puro y se ve bien con jeans o con shorts en pleno verano navideño.</p>
         <div class="meta">
@@ -166,24 +392,9 @@
 
     <article class="regalo">
       <span class="moño" aria-hidden="true">🎀</span>
-      <div class="visual"><img src="img/carcasa.jpg" alt="Carcasa Beats con MagSafe para iPhone 17 Pro, azul roca (referencia)" loading="lazy"></div>
-      <div class="info">
-        <span class="num">Regalo #2</span>
-        <h2>Carcasa de goma para iPhone 17 Pro</h2>
-        <p class="porque"><strong>¿Por qué?</strong> Para que el teléfono sobreviva a las caídas. Mi referencia es la carcasa de alta protección de Beats en azul roca, con MagSafe y control de la cámara. Como es cara, me sirve cualquiera parecida: de goma, con buena protección y con MagSafe.</p>
-        <div class="meta">
-          <span class="chip">🔵 Azul roca o similar</span>
-          <a class="btn" href="https://www.apple.com/cl/shop/product/mgjn4ll/a/carcasa-de-alta-protecci%C3%B3n-con-magsafe-de-beats-para-el-iphone-17-pro-con-control-de-la-c%C3%A1mara-azul-roca" target="_blank" rel="noopener">Ver la de referencia →</a>
-          <a class="btn" href="https://www.google.com/search?q=carcasa+iphone+17+pro+goma+magsafe&udm=2" target="_blank" rel="noopener">Ver parecidas →</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="regalo">
-      <span class="moño" aria-hidden="true">🎀</span>
       <div class="visual"><img src="img/cinturon.jpg" alt="Cinturón portadorsal Kiprun negro" loading="lazy"></div>
       <div class="info">
-        <span class="num">Regalo #3</span>
+        <span class="num">Regalo #4</span>
         <h2>Cinturón portadorsal running negro · Kiprun</h2>
         <p class="porque"><strong>¿Por qué?</strong> Así no tengo que perforar más poleras con alfileres en las carreras. Pesa solo 44 g, tiene clips para el dorsal y elásticos para llevar los geles.</p>
         <div class="meta">
@@ -198,7 +409,7 @@
       <span class="moño" aria-hidden="true">🎀</span>
       <div class="visual"><img src="img/calcetas.jpg" alt="Calcetines de running Kiprun RUN500" loading="lazy"></div>
       <div class="info">
-        <span class="num">Regalo #4</span>
+        <span class="num">Regalo #5</span>
         <h2>Calcetas de running, de ciclismo o de ambos</h2>
         <p class="porque"><strong>¿Por qué?</strong> Las buenas calcetas técnicas evitan ampollas y roces en los kilómetros largos, arriba o abajo de la bici. Y las calcetas son el regalo navideño por excelencia. 🎄</p>
         <div class="meta">
@@ -213,26 +424,11 @@
       <span class="moño" aria-hidden="true">🎀</span>
       <div class="visual"><img src="img/chocolate.png" alt="Barra de chocolate" loading="lazy"></div>
       <div class="info">
-        <span class="num">Regalo #5</span>
+        <span class="num">Regalo #6</span>
         <h2>Chocolate</h2>
         <p class="porque"><strong>¿Por qué?</strong> No necesita explicación. Es Navidad y el chocolate siempre suma. Sirve para recuperarse después de correr… o simplemente para disfrutarlo.</p>
         <div class="meta">
           <span class="chip">🍫 Cualquiera es bienvenido</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="regalo">
-      <span class="moño" aria-hidden="true">🎀</span>
-      <div class="visual"><img src="img/melena.jpg" alt="Focus Melena de León de Micovitae" loading="lazy"></div>
-      <div class="info">
-        <span class="num">Regalo #6</span>
-        <h2>Focus Melena de León · Micovitae</h2>
-        <p class="porque"><strong>¿Por qué?</strong> La melena de león es un hongo que muchos usan como suplemento para la concentración. Quiero probarla para arrancar el 2027 con foco en el trabajo y en los entrenamientos.</p>
-        <div class="meta">
-          <span class="chip">💰 $18.000 CLP</span>
-          <span class="chip">🏷️ Micovitae</span>
-          <a class="btn" href="https://micovitae.cl/products/focus-melena-de-leon-micovitae" target="_blank" rel="noopener">Ver producto →</a>
         </div>
       </div>
     </article>
@@ -266,6 +462,87 @@
     l.className = 'luz';
     g.appendChild(l);
   }
+  // ===== INTRO =====
+  (function () {
+    const intro = document.getElementById('intro');
+    const escena = document.getElementById('escenaRegalo');
+    const gift = document.getElementById('gift');
+    const trineo = document.getElementById('trineo');
+    const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Estrellas
+    for (let i = 0; i < 90; i++) {
+      const e = document.createElement('span');
+      e.className = 'estrella';
+      e.style.left = Math.random() * 100 + '%';
+      e.style.top = Math.random() * 70 + '%';
+      e.style.animationDelay = (-Math.random() * 2) + 's';
+      if (Math.random() < .2) { e.style.width = e.style.height = '3px'; }
+      intro.insertBefore(e, intro.firstChild.nextSibling);
+    }
+
+    // Estela de chispas detrás del trineo
+    let estela;
+    if (!reducido) {
+      estela = setInterval(() => {
+        const r = trineo.getBoundingClientRect();
+        if (r.right < 0 || r.left > innerWidth) return;
+        const c = document.createElement('span');
+        c.className = 'chispa';
+        c.style.left = (r.left + r.width * 0.02 + Math.random() * 20) + 'px';
+        c.style.top = (r.top + r.height * (0.55 + Math.random() * 0.3)) + 'px';
+        intro.appendChild(c);
+        setTimeout(() => c.remove(), 1400);
+      }, 45);
+    }
+
+    let regaloMostrado = false;
+    function mostrarRegalo() {
+      if (regaloMostrado) return;
+      regaloMostrado = true;
+      clearInterval(estela);
+      escena.classList.add('visible');
+    }
+    if (reducido) mostrarRegalo();
+    else {
+      trineo.addEventListener('animationend', e => { if (e.target === trineo) mostrarRegalo(); });
+      setTimeout(mostrarRegalo, 5600);
+    }
+
+    let abierto = false;
+    function abrir(rapido) {
+      if (abierto) return;
+      abierto = true;
+      clearInterval(estela);
+      if (!rapido) {
+        gift.classList.add('abierto');
+        const colores = ['#e8b64c', '#c0392b', '#ffffff', '#2e9e5b', '#ff6b6b', '#ffe08a'];
+        for (let i = 0; i < (reducido ? 0 : 140); i++) {
+          const k = document.createElement('span');
+          k.className = 'confeti';
+          const ang = Math.random() * Math.PI * 2, dist = 200 + Math.random() * Math.max(innerWidth, innerHeight) * .6;
+          k.style.setProperty('--x', Math.cos(ang) * dist + 'px');
+          k.style.setProperty('--y', Math.sin(ang) * dist + 'px');
+          k.style.setProperty('--r', (Math.random() * 1080 - 540) + 'deg');
+          k.style.background = colores[i % colores.length];
+          k.style.animationDelay = (Math.random() * .25) + 's';
+          if (i % 3 === 0) k.style.borderRadius = '50%';
+          document.body.appendChild(k);
+          setTimeout(() => k.remove(), 2600);
+        }
+      }
+      setTimeout(() => {
+        intro.classList.add('fuera');
+        document.body.classList.remove('bloqueado');
+        document.body.classList.add('revelado');
+        document.querySelectorAll('.regalo').forEach((r, i) => r.style.animationDelay = (0.25 + i * 0.15) + 's');
+        setTimeout(() => intro.remove(), 1000);
+      }, rapido ? 0 : 900);
+    }
+    gift.addEventListener('click', () => abrir(false));
+    document.getElementById('saltar').addEventListener('click', () => abrir(true));
+    addEventListener('keydown', e => { if (e.key === 'Escape') abrir(true); });
+  })();
 </script>
 </body>
 </html>
