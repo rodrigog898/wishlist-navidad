@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#f4efe6"/>
+  <path d="M220 110 L150 135 L70 210 L130 290 L170 260 L170 500 L430 500 L430 260 L470 290 L530 210 L450 135 L380 110 C365 150 335 170 300 170 C265 170 235 150 220 110 Z"
+        fill="#efe6d2" stroke="#cbbd9f" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M220 110 C235 150 265 170 300 170 C335 170 365 150 380 110" fill="none" stroke="#cbbd9f" stroke-width="10"/>
+  <text x="300" y="560" text-anchor="middle" font-family="sans-serif" font-size="30" fill="#8a7a5c">Marfil · Talla L</text>
+</svg>
